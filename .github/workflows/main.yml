@@ -13,40 +13,50 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Download Project
+      - name: Checkout Project
         uses: actions/checkout@v4
 
-      - name: Install Java 17
+      - name: Setup Java 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Install Android SDK
+      - name: Setup Android SDK
         uses: android-actions/setup-android@v4
         with:
           packages: platform-tools
 
-      - name: Install Android Build Packages
+      - name: Install Android Packages
         run: |
           sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
-      - name: Install Gradle
+      - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
 
-      - name: Find Project Folder
+      - name: Locate Project
+        shell: bash
         run: |
-          PROJECT_DIR=$(find . -name settings.gradle -not -path '*/.gradle/*' -printf '%h\n' | head -n 1)
+          PROJECT_DIR=""
+
+          for FILE in $(find . -type f -name settings.gradle -not -path '*/.gradle/*'); do
+            PROJECT_DIR=$(dirname "$FILE")
+            break
+          done
+
           if [ -z "$PROJECT_DIR" ]; then
-            echo "ERROR: settings.gradle not found"
+            echo "ERROR: settings.gradle was not found."
+            echo "Repository files:"
+            find . -maxdepth 4 -type f | sort
             exit 1
           fi
-          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
-          echo "Project found at: $PROJECT_DIR"
 
-      - name: Build Watch Face APK
+          echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+          echo "Found project: $PROJECT_DIR"
+
+      - name: Build APK
         run: |
           gradle --no-daemon -p "$PROJECT_DIR" :app:assembleDebug
 
