@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<WatchFace width="450" height="450">
+    <UserConfigurations>
+        <ColorConfiguration id="digitColor" displayName="digit_color" defaultValue="0">
+            <ColorOption id="0" displayName="color_0" colors="#FFFFC400" />
+            <ColorOption id="1" displayName="color_1" colors="#FFFFD54F" />
+            <ColorOption id="2" displayName="color_2" colors="#FFFFFF00" />
+            <ColorOption id="3" displayName="color_3" colors="#FFDFFF00" />
+            <ColorOption id="4" displayName="color_4" colors="#FFFFB300" />
+            <ColorOption id="5" displayName="color_5" colors="#FFFF7900" />
+            <ColorOption id="6" displayName="color_6" colors="#FFFF5722" />
+            <ColorOption id="7" displayName="color_7" colors="#FFFF1744" />
+            <ColorOption id="8" displayName="color_8" colors="#FFFF3D00" />
+            <ColorOption id="9" displayName="color_9" colors="#FFDC143C" />
+            <ColorOption id="10" displayName="color_10" colors="#FFFF4081" />
+            <ColorOption id="11" displayName="color_11" colors="#FFFF80AB" />
+            <ColorOption id="12" displayName="color_12" colors="#FFFF1493" />
+            <ColorOption id="13" displayName="color_13" colors="#FFFF00FF" />
+            <ColorOption id="14" displayName="color_14" colors="#FF9C27B0" />
+            <ColorOption id="15" displayName="color_15" colors="#FF7C4DFF" />
+            <ColorOption id="16" displayName="color_16" colors="#FFB000FF" />
+            <ColorOption id="17" displayName="color_17" colors="#FF536DFE" />
+            <ColorOption id="18" displayName="color_18" colors="#FF2962FF" />
+            <ColorOption id="19" displayName="color_19" colors="#FF00A6FF" />
+            <ColorOption id="20" displayName="color_20" colors="#FF40C4FF" />
+            <ColorOption id="21" displayName="color_21" colors="#FF00E5FF" />
+            <ColorOption id="22" displayName="color_22" colors="#FF00BFA5" />
+            <ColorOption id="23" displayName="color_23" colors="#FF009688" />
+            <ColorOption id="24" displayName="color_24" colors="#FF00C853" />
+            <ColorOption id="25" displayName="color_25" colors="#FF39FF14" />
+            <ColorOption id="26" displayName="color_26" colors="#FF00A86B" />
+            <ColorOption id="27" displayName="color_27" colors="#FFAEEA00" />
+            <ColorOption id="28" displayName="color_28" colors="#FFFFFFFF" />
+            <ColorOption id="29" displayName="color_29" colors="#FFBDBDBD" />
+            <ColorOption id="30" displayName="color_30" colors="#FFECEFF1" />
+            <ColorOption id="31" displayName="color_31" colors="#FFB87333" />
+            <ColorOption id="32" displayName="color_32" colors="#FFB76E79" />
+            <ColorOption id="33" displayName="color_33" colors="#FFCD7F32" />
+            <ColorOption id="34" displayName="color_34" colors="#FFFF7F50" />
+            <ColorOption id="35" displayName="color_35" colors="#FF64FFDA" />
+            <ColorOption id="36" displayName="color_36" colors="#FFE1BEE7" />
+            <ColorOption id="37" displayName="color_37" colors="#FF0D47A1" />
+            <ColorOption id="38" displayName="color_38" colors="#FF008B8B" />
+            <ColorOption id="39" displayName="color_39" colors="#FFFFE4B5" />
+        </ColorConfiguration>
+    </UserConfigurations>
+    <Scene>
+        <PartImage x="0" y="0" width="450" height="450">
+            <Image resource="dial" />
+        </PartImage>
+        <DigitalClock x="45" y="78" width="360" height="150">
+            <TimeText x="0" y="0" width="360" height="150" format="hh" hourFormat="SYNC_TO_DEVICE" align="CENTER">
+                <Font family="SYNC_TO_DEVICE" size="142" weight="LIGHT" color="#FF000000" width="CONDENSED">
+                    <Outline color="[CONFIGURATION.digitColor]" width="2.8" />
+                </Font>
+            </TimeText>
+        </DigitalClock>
+        <DigitalClock x="45" y="220" width="360" height="150">
+            <TimeText x="0" y="0" width="360" height="150" format="mm" align="CENTER">
+                <Font family="SYNC_TO_DEVICE" size="142" weight="LIGHT" color="#FF000000" width="CONDENSED">
+                    <Outline color="[CONFIGURATION.digitColor]" width="2.8" />
+                </Font>
+            </TimeText>
+        </DigitalClock>
+    </Scene>
+</WatchFace>
